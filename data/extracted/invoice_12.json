@@ -1,0 +1,50 @@
+{
+  "source_file": "invoice_12.jpg",
+  "extraction_method": "vision LLM",
+  "confidence": 0.96,
+  "supplier_name_as_printed": "みらいITソリューションズ株式会社",
+  "supplier_registration_no": "T5050005000505",
+  "partner_code": "P-1005",
+  "invoice_number": "MIT-2026-014",
+  "issue_date": "2026-02-10",
+  "due_date": "2026-03-31",
+  "currency": "JPY",
+  "lines": [
+    {
+      "description": "業務システム改修",
+      "quantity": null,
+      "unit": "式",
+      "unit_price": null,
+      "amount": 450000,
+      "tax_code": "T10"
+    },
+    {
+      "description": "追加ライセンス",
+      "quantity": 5,
+      "unit": "本",
+      "unit_price": 24000,
+      "amount": 120000,
+      "tax_code": "T10"
+    },
+    {
+      "description": "値引き",
+      "quantity": null,
+      "unit": "式",
+      "unit_price": null,
+      "amount": -30000,
+      "tax_code": "T10"
+    }
+  ],
+  "printed": {
+    "subtotal": 540000,
+    "tax_amount": 54000,
+    "total_amount": 594000
+  },
+  "computed": {
+    "subtotal": 540000,
+    "tax_amount": 54000,
+    "total_amount": 594000
+  },
+  "extraction_notes": "The discount line is printed '△ 30,000' — in Japanese accounting △ means minus. The model first read it as 30,000 (positive); the line-sum check failed (600,000 != printed subtotal 540,000), which is exactly how the error was caught. Corrected to -30,000; the API accepts a negative line amount and the totals then reconcile.",
+  "source_sha256": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740"
+}

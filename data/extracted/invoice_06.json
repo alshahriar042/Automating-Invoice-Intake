@@ -1,0 +1,42 @@
+{
+  "source_file": "invoice_06.jpg",
+  "extraction_method": "vision LLM",
+  "confidence": 0.97,
+  "supplier_name_as_printed": "ヤマダ製作所",
+  "supplier_registration_no": "T1010001000101",
+  "partner_code": "P-1001",
+  "invoice_number": "YM-2026-0122",
+  "issue_date": "2026-01-22",
+  "due_date": "2026-02-28",
+  "currency": "JPY",
+  "lines": [
+    {
+      "description": "表面処理加工",
+      "quantity": 200,
+      "unit": "個",
+      "unit_price": 340,
+      "amount": 68000,
+      "tax_code": "T10"
+    },
+    {
+      "description": "特急対応費",
+      "quantity": null,
+      "unit": "式",
+      "unit_price": null,
+      "amount": 25000,
+      "tax_code": "T10"
+    }
+  ],
+  "printed": {
+    "subtotal": 93000,
+    "tax_amount": 9300,
+    "total_amount": 102300
+  },
+  "computed": {
+    "subtotal": 93000,
+    "tax_amount": 9300,
+    "total_amount": 102300
+  },
+  "extraction_notes": "Supplier is printed as the short name 'ヤマダ製作所', not the legal name in the master. Matched by registration number T1010001000101 first, alias second — name matching alone would be fragile here.",
+  "source_sha256": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353"
+}

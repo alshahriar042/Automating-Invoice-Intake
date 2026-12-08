@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Invoice Intake{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Dashboard</h1>
+<div class="row g-3">
+  {% for label, value, icon in [
+    ("Total uploaded", stats.total, "bi-upload"),
+    ("Successfully processed", stats.processed, "bi-check-circle"),
+    ("Pending review", stats.pending_review, "bi-eye"),
+    ("Registered", stats.registered, "bi-cloud-check"),
+    ("Failed", stats.failed, "bi-x-octagon")] %}
+  <div class="col-md">
+    <div class="card text-center"><div class="card-body">
+      <i class="bi {{ icon }} fs-3"></i>
+      <div class="display-6">{{ value }}</div>
+      <div class="text-muted">{{ label }}</div>
+    </div></div>
+  </div>
+  {% endfor %}
+</div>
+<div class="card mt-4"><div class="card-body">
+  <h2 class="h5">Upload invoices (PDF, JPG, PNG)</h2>
+  <form id="upload-form" enctype="multipart/form-data">
+    <input class="form-control mb-3" type="file" name="files" multiple
+           accept=".pdf,.jpg,.jpeg,.png">
+    <button class="btn btn-primary" type="submit"><i class="bi bi-upload"></i> Upload &amp; process</button>
+  </form>
+  <div id="upload-result" class="mt-3"></div>
+</div></div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{
+  "source_file": "invoice_03.pdf",
+  "extraction_method": "text-layer parser",
+  "confidence": 0.99,
+  "supplier_name_as_printed": "東京フーズ株式会社",
+  "supplier_registration_no": "T3030003000303",
+  "partner_code": "P-1003",
+  "invoice_number": "TF-2026-0115",
+  "issue_date": "2026-01-15",
+  "due_date": "2026-02-15",
+  "currency": "JPY",
+  "lines": [
+    {
+      "description": "業務用コーヒー豆 1kg",
+      "quantity": 24,
+      "unit": "袋",
+      "unit_price": 2800,
+      "amount": 67200,
+      "tax_code": "T08"
+    },
+    {
+      "description": "紙コップ 100個入",
+      "quantity": 30,
+      "unit": "箱",
+      "unit_price": 1200,
+      "amount": 36000,
+      "tax_code": "T10"
+    },
+    {
+      "description": "ミネラルウォーター 2L",
+      "quantity": 48,
+      "unit": "本",
+      "unit_price": 180,
+      "amount": 8640,
+      "tax_code": "T08"
+    },
+    {
+      "description": "配送手数料",
+      "quantity": null,
+      "unit": "式",
+      "unit_price": null,
+      "amount": 3500,
+      "tax_code": "T10"
+    }
+  ],
+  "printed": {
+    "subtotal": 115340,
+    "tax_amount": 10017,
+    "total_amount": 125357
+  },
+  "computed": {
+    "subtotal": 115340,
+    "tax_amount": 10017,
+    "total_amount": 125357
+  },
+  "extraction_notes": "Mixed tax: food/drink lines are 8% (reduced rate), cups and delivery are 10%. The invoice prints a 税率 column, so tax_code comes from the document, not from a guess. 8% tax = floor(75,840 x 0.08) = 6,067 — the API's per-code floor rule reproduces the printed 10,017 total tax exactly.",
+  "source_sha256": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df"
+}

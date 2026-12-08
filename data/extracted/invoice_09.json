@@ -1,0 +1,42 @@
+{
+  "source_file": "invoice_09.pdf",
+  "extraction_method": "vision LLM (rendered page image)",
+  "confidence": 0.9,
+  "supplier_name_as_printed": "大阪機械工業株式会社",
+  "supplier_registration_no": "T4040004000404",
+  "partner_code": "P-1004",
+  "invoice_number": "OSK-26-0128",
+  "issue_date": "2026-01-28",
+  "due_date": "2026-02-20",
+  "currency": "JPY",
+  "lines": [
+    {
+      "description": "シャフト加工",
+      "quantity": 37,
+      "unit": "個",
+      "unit_price": 2733,
+      "amount": 101121,
+      "tax_code": "T10"
+    },
+    {
+      "description": "熱処理",
+      "quantity": 37,
+      "unit": "個",
+      "unit_price": 891,
+      "amount": 32967,
+      "tax_code": "T10"
+    }
+  ],
+  "printed": {
+    "subtotal": 134088,
+    "tax_amount": 13408,
+    "total_amount": 147497
+  },
+  "computed": {
+    "subtotal": 134088,
+    "tax_amount": 13408,
+    "total_amount": 147496
+  },
+  "extraction_notes": "Scanned-image PDF: no text layer at all, so the page was rendered to an image and sent to the vision model. IMPORTANT: the printed total (147,497) is 1 yen MORE than subtotal + printed tax (134,088 + 13,408 = 147,496). The supplier seems to have rounded the tax up in the total while printing it rounded down. The API recomputes with floor and will reject the printed total (AMOUNT_MISMATCH). We register the recomputed 147,496 after human confirmation and flag the 1-yen difference — we never silently 'fix' a supplier's numbers.",
+  "source_sha256": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1"
+}

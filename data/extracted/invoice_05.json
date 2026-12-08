@@ -1,0 +1,50 @@
+{
+  "source_file": "invoice_05.jpg",
+  "extraction_method": "vision LLM",
+  "confidence": 0.97,
+  "supplier_name_as_printed": "みらいITソリューションズ株式会社",
+  "supplier_registration_no": "T5050005000505",
+  "partner_code": "P-1005",
+  "invoice_number": "MIT-2026-011",
+  "issue_date": "2026-01-20",
+  "due_date": "2026-02-28",
+  "currency": "JPY",
+  "lines": [
+    {
+      "description": "基幹システム保守 (1月分)",
+      "quantity": null,
+      "unit": "式",
+      "unit_price": null,
+      "amount": 280000,
+      "tax_code": "T10"
+    },
+    {
+      "description": "障害対応 (時間外)",
+      "quantity": 6,
+      "unit": "時間",
+      "unit_price": 12000,
+      "amount": 72000,
+      "tax_code": "T10"
+    },
+    {
+      "description": "VPN 回線利用料",
+      "quantity": null,
+      "unit": "式",
+      "unit_price": null,
+      "amount": 45000,
+      "tax_code": "T10"
+    }
+  ],
+  "printed": {
+    "subtotal": 397000,
+    "tax_amount": 39700,
+    "total_amount": 436700
+  },
+  "computed": {
+    "subtotal": 397000,
+    "tax_amount": 39700,
+    "total_amount": 436700
+  },
+  "extraction_notes": "Two 'lot' lines (式) have no quantity/unit price — the API allows null for both, so we send null instead of inventing 1.",
+  "source_sha256": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af"
+}

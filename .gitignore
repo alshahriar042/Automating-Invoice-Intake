@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+storage/*.db
+storage/uploads/*
+!storage/uploads/.gitkeep
+.pytest_cache/
+*.log
+*.zip
+storage/*.db
+SUBMISSION_bn.md
+docs/
+storage/*.db-shm
+storage/*.db-wal

@@ -1,0 +1,10 @@
+body { background: #f8f9fa; }
+.card { box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.fail-info-btn { cursor: pointer; text-decoration: underline dotted; }
+.acc-row:hover { background: #eef4ff; }
+.acc-row.acc-active { background: #dbeafe; box-shadow: inset 3px 0 0 #0d6efd; }
+.json-key { color: #79c0ff; }
+.json-string { color: #a5d6ff; }
+.json-number { color: #f2cc60; }
+.json-bool { color: #ff7b72; }
+.json-null { color: #ff7b72; font-style: italic; }

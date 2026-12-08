@@ -1,0 +1,42 @@
+{
+  "source_file": "invoice_11.jpg",
+  "extraction_method": "vision LLM",
+  "confidence": 0.94,
+  "supplier_name_as_printed": "有限会社佐藤商店",
+  "supplier_registration_no": "T2020002000202",
+  "partner_code": "P-1002",
+  "invoice_number": "SATO-260205",
+  "issue_date": "2026-02-05",
+  "due_date": "2026-03-31",
+  "currency": "JPY",
+  "lines": [
+    {
+      "description": "清掃用品一式",
+      "quantity": null,
+      "unit": "式",
+      "unit_price": null,
+      "amount": 34500,
+      "tax_code": "T10"
+    },
+    {
+      "description": "トイレットペーパー",
+      "quantity": 40,
+      "unit": "箱",
+      "unit_price": 1980,
+      "amount": 79200,
+      "tax_code": "T10"
+    }
+  ],
+  "printed": {
+    "subtotal": 113700,
+    "tax_amount": 11370,
+    "total_amount": 125070
+  },
+  "computed": {
+    "subtotal": 113700,
+    "tax_amount": 11370,
+    "total_amount": 125070
+  },
+  "extraction_notes": "Dates are in the Japanese era format: 令和8年2月5日 = 2026-02-05 (Reiwa 8 = 2026) and 令和8年3月31日 = 2026-03-31. The model returned the era string; the date normaliser converts it deterministically and a unit test pins this case.",
+  "source_sha256": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41"
+}

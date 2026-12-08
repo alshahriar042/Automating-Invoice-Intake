@@ -1,0 +1,42 @@
+{
+  "source_file": "invoice_10.jpg",
+  "extraction_method": "vision LLM",
+  "confidence": 0.95,
+  "supplier_name_as_printed": "新星ロジスティクス株式会社",
+  "supplier_registration_no": "T9090009000909",
+  "partner_code": null,
+  "invoice_number": "SSL-2026-0203",
+  "issue_date": "2026-02-03",
+  "due_date": "2026-03-31",
+  "currency": "JPY",
+  "lines": [
+    {
+      "description": "倉庫保管料 (1月分)",
+      "quantity": null,
+      "unit": "式",
+      "unit_price": null,
+      "amount": 120000,
+      "tax_code": "T10"
+    },
+    {
+      "description": "入出庫作業",
+      "quantity": 340,
+      "unit": "件",
+      "unit_price": 220,
+      "amount": 74800,
+      "tax_code": "T10"
+    }
+  ],
+  "printed": {
+    "subtotal": 194800,
+    "tax_amount": 19480,
+    "total_amount": 214280
+  },
+  "computed": {
+    "subtotal": 194800,
+    "tax_amount": 19480,
+    "total_amount": 214280
+  },
+  "extraction_notes": "Arithmetic is perfect, but this supplier is NOT in the partner master (no match by registration number, name or alias). The API will return PARTNER_NOT_FOUND. We do not create master data from an invoice — this goes to a human to confirm whether Shinsei Logistics is a new supplier to onboard or a document that should not be paid.",
+  "source_sha256": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310"
+}

@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Accounting API — Invoice Intake{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0"><i class="bi bi-bank"></i> Accounting API — what's registered there</h1>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary btn-sm" href="/accounting"><i class="bi bi-arrow-clockwise"></i> Refresh</a>
+    {% if data.api_ok and data.totals.count %}
+    <button class="btn btn-outline-danger btn-sm" id="btn-clear-accounting">
+      <i class="bi bi-trash"></i> Clear accounting data</button>
+    {% endif %}
+  </div>
+</div>
+
+{% if not data.api_ok %}
+<div class="alert alert-danger"><i class="bi bi-plug"></i>
+  Accounting API is <strong>not reachable</strong> at {{ api_url }} — start it with
+  <code>python accounting_api.py</code> in a separate terminal, then Refresh.</div>
+{% else %}
+<div class="alert alert-success py-2"><i class="bi bi-check-circle"></i>
+  Accounting API is <strong>live</strong> at {{ api_url }} — this page reads directly from the API, not from the local database.</div>
+
+<div class="row g-2 mb-4 text-center">
+  <div class="col"><div class="card"><div class="card-body py-2">
+    <div class="fs-4 fw-bold">{{ data.totals.count }}</div><div class="text-muted small">Invoices in accounting</div></div></div></div>
+  <div class="col"><div class="card"><div class="card-body py-2">
+    <div class="fs-4 fw-bold">¥{{ "{:,}".format(data.totals.subtotal) }}</div><div class="text-muted small">Subtotal sum</div></div></div></div>
+  <div class="col"><div class="card"><div class="card-body py-2">
+    <div class="fs-4 fw-bold">¥{{ "{:,}".format(data.totals.tax_amount) }}</div><div class="text-muted small">Tax sum</div></div></div></div>
+  <div class="col"><div class="card"><div class="card-body py-2">
+    <div class="fs-4 fw-bold text-success">¥{{ "{:,}".format(data.totals.total_amount) }}</div><div class="text-muted small">Total amount registered</div></div></div></div>
+</div>
+
+<div class="card mb-4"><div class="card-header d-flex justify-content-between align-items-center">
+  <span><i class="bi bi-receipt"></i> Registered invoices (from GET /invoices) — click a row to inspect it</span>
+  <input id="acc-search" class="form-control form-control-sm" style="max-width:240px"
+         placeholder="Search invoice no. / partner…">
+</div>
+<div class="card-body p-0">
+<table class="table table-hover align-middle mb-0" id="acc-table">
+<thead class="table-light"><tr>
+  <th class="ps-3">Accounting ID</th><th>Partner</th><th>Invoice no.</th>
+  <th>Issue date</th><th>Due date</th><th class="text-center">Lines</th>
+  <th class="text-end">Subtotal</th><th class="text-end">Tax</th><th class="text-end pe-3">Total (JPY)</th>
+</tr></thead>
+<tbody>
+{% for r in data.records %}
+<tr class="acc-row" data-acc-id="{{ r.accounting_id }}" style="cursor:pointer">
+  <td class="ps-3"><span class="badge bg-success">{{ r.accounting_id }}</span></td>
+  <td>{{ partner_names.get(r.partner_code, "") }} <span class="badge bg-light text-dark border">{{ r.partner_code }}</span></td>
+  <td>{{ r.invoice_number }}</td>
+  <td>{{ r.issue_date }}</td>
+  <td>{{ r.due_date }}</td>
+  <td class="text-center">{{ r.line_count }}</td>
+  <td class="text-end">¥{{ "{:,}".format(r.subtotal) }}</td>
+  <td class="text-end">¥{{ "{:,}".format(r.tax_amount) }}</td>
+  <td class="text-end pe-3 fw-semibold">¥{{ "{:,}".format(r.total_amount) }}</td>
+</tr>
+{% else %}
+<tr><td colspan="9" class="text-center text-muted py-4">
+  <i class="bi bi-inbox fs-3 d-block mb-2"></i>Nothing has been registered in the Accounting API yet.
+  Approve an invoice and press <strong>Register</strong> — it will appear here.
+</td></tr>
+{% endfor %}
+</tbody></table>
+</div></div>
+
+<div class="row mb-4">
+  <div class="col-lg-5">
+    <div class="card h-100"><div class="card-header"><i class="bi bi-card-list"></i>
+      Invoice details <span class="badge bg-success ms-1" id="d-acc">—</span></div>
+    <div class="card-body">
+      <dl class="row mb-0">
+        <dt class="col-5 text-muted">Partner</dt><dd class="col-7" id="d-partner">Click a row above</dd>
+        <dt class="col-5 text-muted">Invoice number</dt><dd class="col-7" id="d-number">—</dd>
+        <dt class="col-5 text-muted">Issue date</dt><dd class="col-7" id="d-issue">—</dd>
+        <dt class="col-5 text-muted">Due date</dt><dd class="col-7" id="d-due">—</dd>
+        <dt class="col-5 text-muted">Line items</dt><dd class="col-7" id="d-lines">—</dd>
+        <dt class="col-5 text-muted">Subtotal</dt><dd class="col-7" id="d-subtotal">—</dd>
+        <dt class="col-5 text-muted">Tax</dt><dd class="col-7" id="d-tax">—</dd>
+        <dt class="col-5 text-muted">Total</dt><dd class="col-7 fw-bold fs-5" id="d-total">—</dd>
+      </dl>
+      <div class="progress mt-3" style="height:10px" title="Subtotal vs tax share">
+        <div class="progress-bar bg-primary" id="d-bar-sub" style="width:0%"></div>
+        <div class="progress-bar bg-warning" id="d-bar-tax" style="width:0%"></div>
+      </div>
+      <div class="d-flex justify-content-between small text-muted mt-1">
+        <span>Subtotal share</span><span>Tax share</span>
+      </div>
+    </div></div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card h-100"><div class="card-header d-flex justify-content-between align-items-center">
+      <span><i class="bi bi-braces"></i> JSON — <span id="json-title">all invoices (GET /invoices)</span></span>
+      <button class="btn btn-sm btn-outline-secondary" id="btn-copy-json"><i class="bi bi-clipboard"></i> Copy JSON</button></div>
+      <div class="card-body p-0">
+        <pre id="raw-json" class="mb-0 p-3 small" style="height:100%;max-height:460px;overflow:auto;background:#0d1117;color:#c9d1d9">{{ {"success": True, "data": {"invoices": data.records}, "error": None} | tojson(indent=2) }}</pre>
+      </div></div>
+  </div>
+</div>
+<script type="application/json" id="records-data">{{ data.records | tojson | safe }}</script>
+<script type="application/json" id="partners-data">{{ data.partners | tojson | safe }}</script>
+
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card"><div class="card-header"><i class="bi bi-building"></i> Partner master (from GET /partners)</div>
+    <div class="card-body p-0">
+    <table class="table table-sm align-middle mb-0">
+      <thead class="table-light"><tr><th class="ps-3">Code</th><th>Name</th><th>Aliases</th><th class="pe-3">Registration no.</th></tr></thead>
+      <tbody>
+      {% for p in data.partners %}
+      <tr><td class="ps-3"><span class="badge bg-light text-dark border">{{ p.partner_code }}</span></td>
+        <td>{{ p.name }}</td><td class="text-muted small">{{ p.aliases | join(" · ") }}</td>
+        <td class="pe-3">{{ p.registration_no }}</td></tr>
+      {% endfor %}
+      </tbody></table>
+    </div></div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card"><div class="card-header"><i class="bi bi-percent"></i> Tax codes (from GET /tax-codes)</div>
+    <div class="card-body">
+      {% for t in data.tax_codes %}
+      <span class="badge bg-primary fs-6 me-1">{{ t.tax_code }} — {{ (t.rate * 100) | int }}%</span>
+      {% endfor %}
+      <p class="text-muted small mt-3 mb-0">These are the only tax codes the accounting system accepts.
+      Invoices are validated against them before registration.</p>
+    </div></div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
